@@ -34,7 +34,6 @@ public class Main {
         entrada.close();
     }
 
-    // ---------- Menu ----------
 
     private static void exibirMenu() {
         System.out.println();
@@ -117,7 +116,7 @@ public class Main {
         locacoes.forEach(System.out::println);
     }
 
-    // ---------- Leitura segura de entradas ----------
+   
 
     private static String lerTexto(String mensagem) {
         System.out.print(mensagem);
