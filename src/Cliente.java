@@ -1,11 +1,3 @@
-/* Classe que representa um cliente da locadora 
-  Guarda o id, nome e CPF em atributos private, protegendo os dados.
-  O construtor verifica os dados antes de criar o cliente: o nome não pode estar vazio e o CPF precisa ter 11 números.
-  Se algum dado estiver incorreto, lança RegraNegocioException.
-  O CPF é armazenado como String para não perder zeros à esquerda.
- Possui apenas getters, sem setters, permitindo consultar os dados sem modificá-los depois da criação.
-*/
-
 public class Cliente { 
     private int id;
     private String nome;
