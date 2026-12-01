@@ -3,7 +3,7 @@ Guarda o que os dois têm em comum: placa, marca, modelo, valor da diaria e se
 o veiculo está disponível. 
 Ela implementa Locavel, mas não calcula valor da locação. Isso fica para Carro e Moto, 
 e cada um tem suas regras.
-A placa duplicada é verificada no cadastro.*/
+A placa duplicada é verificada no cadastro (Enzo).*/
 
 public abstract class Veiculo implements Locavel {
     private String placa;
@@ -53,6 +53,10 @@ public abstract class Veiculo implements Locavel {
     @Override
     public boolean isDisponivel() {
         return disponivel;
+    }
+
+    public void setDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
     }
 
     @Override
