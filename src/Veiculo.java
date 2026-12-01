@@ -24,8 +24,8 @@ public abstract class Veiculo implements Locavel {
         if (modelo == null || modelo.trim().isEmpty()) {
             throw new RegraNegocioException("O modelo não pode ficar vazio.");
         }
-        if (valorDiaria <= 0) {
-            throw new RegraNegocioException("A diária precisa ser maior que zero.");
+        if (!(valorDiaria > 0) || Double.isInfinite(valorDiaria)) {
+            throw new RegraNegocioException("A diária precisa ser um valor válido maior que zero.");
         }
         this.placa = placa.trim().toUpperCase();
         this.marca = marca.trim();
