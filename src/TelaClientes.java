@@ -82,7 +82,7 @@ public class TelaClientes extends JFrame {
         add(form, BorderLayout.NORTH);
         add(new JScrollPane(areaLista), BorderLayout.CENTER);
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         pack();
         setLocationRelativeTo(null);
 
