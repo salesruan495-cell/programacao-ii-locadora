@@ -70,7 +70,7 @@ public class Main {
         System.out.println("Moto cadastrada com sucesso.");
     }
 
-    private static void cadastrarCliente(SistemaLocacao sistema) {
+    private static void cadastrarCliente(SistemaLocacao sistema) throws RegraNegocioException {
         String cpf = lerTexto("CPF: ");
         String nome = lerTexto("Nome: ");
         sistema.cadastrarCliente(cpf, nome);
