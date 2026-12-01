@@ -50,7 +50,7 @@ public class Main {
 
     
 
-    private static void cadastrarCarro(SistemaLocacao sistema) {
+  private static void cadastrarCarro(SistemaLocacao sistema) throws RegraNegocioException {
         String placa = lerTexto("Placa: ");
         String marca = lerTexto("Marca: "); 
         String modelo = lerTexto("Modelo: ");
@@ -60,9 +60,9 @@ public class Main {
         System.out.println("Carro cadastrado com sucesso.");
     }
 
-    private static void cadastrarMoto(SistemaLocacao sistema) {
+   private static void cadastrarMoto(SistemaLocacao sistema) throws RegraNegocioException {
         String placa = lerTexto("Placa: ");
-        tring marca = lerTexto("Marca: "); 
+        string marca = lerTexto("Marca: "); 
         String modelo = lerTexto("Modelo: ");
         double diaria = lerDouble("Valor da diária: ");
         int cilindradas = lerInt("Cilindradas: ");
@@ -77,7 +77,7 @@ public class Main {
         System.out.println("Cliente cadastrado com sucesso.");
     }
 
-    private static void consultarPorPlaca(SistemaLocacao sistema) {
+    private static void consultarPorPlaca(SistemaLocacao sistema) throws RegraNegocioException {
         String placa = lerTexto("Placa: ");
         Veiculo veiculo = sistema.buscarVeiculoPorPlaca(placa);
         System.out.println(veiculo);
@@ -92,7 +92,7 @@ public class Main {
         veiculos.forEach(System.out::println);
     }
 
-    private static void registrarLocacao(SistemaLocacao sistema) {
+    private static void registrarLocacao(SistemaLocacao sistema) throws RegraNegocioException {
         String cpf = lerTexto("CPF do cliente: ");
         String placa = lerTexto("Placa do veículo: ");
         int dias = lerInt("Quantidade de dias: ");
@@ -101,11 +101,11 @@ public class Main {
         System.out.println(locacao);
     }
 
-    private static void devolverVeiculo(SistemaLocacao sistema) {
-        String placa = lerTexto("Placa do veículo a devolver: ");
-        Locacao locacao = sistema.devolver(placa);
-        System.out.println("Devolução registrada:");
-        System.out.println(locacao);
+   private static void devolverVeiculo(SistemaLocacao sistema) throws RegraNegocioException {
+        listarLocacoes(sistema);
+        int id = lerInt("Id da locação a devolver: ");
+        sistema.devolverVeiculo(id);
+        System.out.println("Devolução registrada.");
     }
 
     private static void listarLocacoes(SistemaLocacao sistema) {
@@ -144,6 +144,4 @@ public class Main {
             }
         }
     }
-} {
-    
-}
+} 
