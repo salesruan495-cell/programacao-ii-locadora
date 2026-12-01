@@ -48,23 +48,25 @@ public class Main {
         System.out.println("0 - Sair");
     }
 
-    // ---------- Operações ----------
+    
 
     private static void cadastrarCarro(SistemaLocacao sistema) {
         String placa = lerTexto("Placa: ");
+        String marca = lerTexto("Marca: "); 
         String modelo = lerTexto("Modelo: ");
         double diaria = lerDouble("Valor da diária: ");
         int portas = lerInt("Número de portas: ");
-        sistema.cadastrarCarro(placa, modelo, diaria, portas);
+        sistema.cadastrarCarro(placa, marca, modelo, diaria, portas);
         System.out.println("Carro cadastrado com sucesso.");
     }
 
     private static void cadastrarMoto(SistemaLocacao sistema) {
         String placa = lerTexto("Placa: ");
+        tring marca = lerTexto("Marca: "); 
         String modelo = lerTexto("Modelo: ");
         double diaria = lerDouble("Valor da diária: ");
         int cilindradas = lerInt("Cilindradas: ");
-        sistema.cadastrarMoto(placa, modelo, diaria, cilindradas);
+        sistema.cadastrarMoto(placa, marca, modelo, diaria, cilindradas);
         System.out.println("Moto cadastrada com sucesso.");
     }
 
