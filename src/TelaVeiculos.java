@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TelaVeiculos extends JFrame {
+HEAD773c109 (feat(interface): criação janela principal, estilo e tela de veículos)
 
     // PROVISÓRIO: lista local até o SistemaLocacao estar disponível.
     private List<Veiculo> veiculos;
