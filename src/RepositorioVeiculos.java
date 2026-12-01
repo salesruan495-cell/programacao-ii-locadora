@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RepositorioVeiculos {
-    private List<Veiculo> veiculos = new ArrayList<>();
+    private final List<Veiculo> veiculos = new ArrayList<>();
 
     public Carro cadastrarCarro(String placa, String marca, String modelo,
             double valorDiaria, int portas) throws RegraNegocioException {
