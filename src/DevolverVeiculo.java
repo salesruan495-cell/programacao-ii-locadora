@@ -1,9 +1,6 @@
 /**
  * Realiza a devolução de um veículo e encerra a locação correspondente (RF06).
- *
- * @throws RegraNegocioException se a locação já foi finalizada ou se o ID não foi encontrado.
  */
-//
 public Locacao devolverVeiculo(int idLocacao) throws RegraNegocioException {
     for (Locacao locacao : locacoes) {
         if (locacao.getId() == idLocacao) {
