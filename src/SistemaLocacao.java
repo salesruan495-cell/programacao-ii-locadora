@@ -101,3 +101,4 @@ public class SistemaLocacao {
         ValidacoesLocacao.validarEntrada(modelo, "modelo");
         ValidacoesLocacao.validarDiaria(diaria);
     }
+}
