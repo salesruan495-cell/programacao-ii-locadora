@@ -65,6 +65,10 @@ public class TelaVeiculos extends JFrame {
         busca.add(campoBusca);
         busca.add(botaoBuscar);
 
+        JButton voltar = EstiloTela.botao("Voltar");
+        voltar.addActionListener(e -> dispose());
+        busca.add(voltar);
+
         setLayout(new BorderLayout());
         add(form, BorderLayout.NORTH);
         add(new JScrollPane(areaLista), BorderLayout.CENTER);
