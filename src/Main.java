@@ -62,7 +62,7 @@ public class Main {
 
    private static void cadastrarMoto(SistemaLocacao sistema) throws RegraNegocioException {
         String placa = lerTexto("Placa: ");
-        string marca = lerTexto("Marca: "); 
+        String marca = lerTexto("Marca: "); 
         String modelo = lerTexto("Modelo: ");
         double diaria = lerDouble("Valor da diária: ");
         int cilindradas = lerInt("Cilindradas: ");
