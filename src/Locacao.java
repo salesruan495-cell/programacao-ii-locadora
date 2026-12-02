@@ -32,7 +32,7 @@ public class Locacao {
         this.dataInicio = LocalDate.now();
         this.valorTotal = veiculo.calcularValorLocacao(dias);
         this.ativa = true;
-        this.veiculo.setDisponivel(false);
+        this.veiculo.marcarComoLocado(); 
     }
 
     public void finalizarLocacao() throws RegraNegocioException {
@@ -42,7 +42,7 @@ public class Locacao {
 
         this.ativa = false;
         this.dataDevolucao = LocalDate.now();
-        this.veiculo.setDisponivel(true);
+        this.veiculo.marcarComoDisponivel(); 
     }
 
     public int getId() {
@@ -80,6 +80,7 @@ public class Locacao {
     @Override
     public String toString() {
         String status = ativa ? "Ativa" : "Finalizada em " + dataDevolucao;
+
         return String.format(
                 "Locação #%d | Cliente: %s | Veículo: %s (%s) | Dias: %d | Total: R$ %.2f | Status: %s",
                 id, cliente.getNome(), veiculo.getModelo(), veiculo.getPlaca(), dias, valorTotal, status);
