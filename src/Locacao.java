@@ -2,7 +2,7 @@ import java.time.LocalDate;
 
 public class Locacao {
     private static int contadorId = 1;
-    
+
     private int id;
     private Cliente cliente;
     private Veiculo veiculo;
@@ -12,38 +12,37 @@ public class Locacao {
     private double valorTotal;
     private boolean ativa;
 
-   public Locacao(Cliente cliente, Veiculo veiculo, int dias) throws RegraNegocioException {
-    if (cliente == null) {
-        throw new RegraNegocioException("Cliente inválido.");
-    }
+    public Locacao(Cliente cliente, Veiculo veiculo, int dias) throws RegraNegocioException {
+        if (cliente == null) {
+            throw new RegraNegocioException("Cliente inválido.");
+        }
 
-    if (veiculo == null || !veiculo.isDisponivel()) {
-        throw new RegraNegocioException("Veículo indisponível para locação.");
-    }
+        if (veiculo == null || !veiculo.isDisponivel()) {
+            throw new RegraNegocioException("Veículo indisponível para locação.");
+        }
 
-    if (dias <= 0) {
-        throw new RegraNegocioException("A quantidade de dias deve ser maior que zero.");
-    }
-
+        if (dias <= 0) {
+            throw new RegraNegocioException("A quantidade de dias deve ser maior que zero.");
+        }
 
         this.id = contadorId++;
         this.cliente = cliente;
         this.veiculo = veiculo;
         this.dias = dias;
         this.dataInicio = LocalDate.now();
-        this.valorTotal = veiculo.calcularValorLocacao(dias); 
-        
+        this.valorTotal = veiculo.calcularValorLocacao(dias);
         this.ativa = true;
-        this.veiculo.setDisponivel(false); 
+        this.veiculo.setDisponivel(false);
     }
 
-    public void finalizarLocacao() {
+    public void finalizarLocacao() throws RegraNegocioException {
         if (!this.ativa) {
-            throw new IllegalStateException("Esta locação já foi finalizada.");
+            throw new RegraNegocioException("Esta locação já foi finalizada.");
         }
+
         this.ativa = false;
         this.dataDevolucao = LocalDate.now();
-        this.veiculo.setDisponivel(true); 
+        this.veiculo.setDisponivel(true);
     }
 
     public int getId() {
@@ -81,7 +80,8 @@ public class Locacao {
     @Override
     public String toString() {
         String status = ativa ? "Ativa" : "Finalizada em " + dataDevolucao;
-        return String.format("Locação #%d | Cliente: %s | Veículo: %s (%s) | Dias: %d | Total: R$ %.2f | Status: %s",
+        return String.format(
+                "Locação #%d | Cliente: %s | Veículo: %s (%s) | Dias: %d | Total: R$ %.2f | Status: %s",
                 id, cliente.getNome(), veiculo.getModelo(), veiculo.getPlaca(), dias, valorTotal, status);
     }
 }
