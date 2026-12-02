@@ -1,18 +1,18 @@
-import java.util.ArrayList;
-import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 
 public class JanelaPrincipal extends JFrame {
 
-    private RepositorioClientes repoClientes = new RepositorioClientes();
+    private SistemaLocacao sistema = new SistemaLocacao();
 
     public JanelaPrincipal() {
         super("Sistema de Locação de Veículos");
 
         JPanel painel = new JPanel(new GridLayout(0, 1, 10, 10));
-        painel.setBackground(EstiloTela.VERDE);
+        painel.setBackground(EstiloTela.MARINHO);
         painel.setBorder(BorderFactory.createEmptyBorder(25, 40, 25, 40));
+
+        painel.add(new IconeCarro());
 
         JLabel titulo = new JLabel("Locadora de Veículos", SwingConstants.CENTER);
         titulo.setForeground(EstiloTela.CREME);
@@ -21,24 +21,28 @@ public class JanelaPrincipal extends JFrame {
 
         JButton clientes = EstiloTela.botao("Clientes");
         clientes.addActionListener(e ->
-            new TelaClientes(repoClientes).setVisible(true));
+            new TelaClientes(sistema).setVisible(true));
         painel.add(clientes);
 
-        painel.add(botaoEmBreve("Veículos"));
-        painel.add(botaoEmBreve("Locação"));
-        painel.add(botaoEmBreve("Devolução"));
+        JButton veiculos = EstiloTela.botao("Veículos");
+        veiculos.addActionListener(e ->
+            new TelaVeiculos(sistema).setVisible(true));
+        painel.add(veiculos);
+
+        JButton locacao = EstiloTela.botao("Locação");
+        locacao.addActionListener(e ->
+            new TelaLocacao(sistema).setVisible(true));
+        painel.add(locacao);
+
+        JButton devolucao = EstiloTela.botao("Devolução");
+        devolucao.addActionListener(e ->
+            new TelaDevolucao(sistema).setVisible(true));
+        painel.add(devolucao);
 
         add(painel);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         pack();
         setLocationRelativeTo(null);
-    }
-
-    private JButton botaoEmBreve(String nome) {
-        JButton b = EstiloTela.botao(nome);
-        b.addActionListener(e -> JOptionPane.showMessageDialog(this,
-            "Tela de " + nome + " em desenvolvimento."));
-        return b;
     }
 
     public static void main(String[] args) {

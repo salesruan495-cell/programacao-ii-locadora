@@ -1,11 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
-
 public class RepositorioClientes {
     private List<Cliente> clientes = new ArrayList<>();
     private int proximoId = 1;
 
-    public Cliente cadastrar(String cpf, String nome)
+    public Cliente cadastrar(String nome, String cpf)
             throws RegraNegocioException {
 
         if (buscarPorCpf(cpf) != null) {
@@ -22,20 +21,26 @@ public class RepositorioClientes {
     }
 
     public Cliente buscarPorCpf(String cpf) {
+
         for (Cliente c : clientes) {
             if (c.getCpf().equals(cpf)) {
+
                 return c;
             }
         }
+
         return null;
     }
 
     public Cliente buscarPorId(int id) throws RegraNegocioException {
+
         for (Cliente c : clientes) {
             if (c.getId() == id) {
+
                 return c;
             }
         }
+
         throw new RegraNegocioException("Cliente não encontrado.");
     }
 
@@ -43,3 +48,4 @@ public class RepositorioClientes {
         return new ArrayList<>(clientes);
     }
 }
+
