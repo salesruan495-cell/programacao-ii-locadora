@@ -12,22 +12,25 @@ public class Locacao {
     private double valorTotal;
     private boolean ativa;
 
-    public Locacao(Cliente cliente, Veiculo veiculo, int dias) {
-        if (cliente == null) {
-            throw new IllegalArgumentException("Cliente inválido.");
-        }
-        if (veiculo == null || !veiculo.isDisponivel()) {
-            throw new IllegalStateException("Veículo indisponível para locação.");
-        }
-        if (dias <= 0) {
-            throw new IllegalArgumentException("A quantidade de dias deve ser maior que zero.");
-        }
+   public Locacao(Cliente cliente, Veiculo veiculo, int dias) throws RegraNegocioException {
+    if (cliente == null) {
+        throw new RegraNegocioException("Cliente inválido.");
+    }
+
+    if (veiculo == null || !veiculo.isDisponivel()) {
+        throw new RegraNegocioException("Veículo indisponível para locação.");
+    }
+
+    if (dias <= 0) {
+        throw new RegraNegocioException("A quantidade de dias deve ser maior que zero.");
+    }
+
 
         this.id = contadorId++;
         this.cliente = cliente;
         this.veiculo = veiculo;
         this.dias = dias;
-        this.dataInicio = LocalDate.now();)
+        this.dataInicio = LocalDate.now();
         this.valorTotal = veiculo.calcularValorLocacao(dias); 
         
         this.ativa = true;
