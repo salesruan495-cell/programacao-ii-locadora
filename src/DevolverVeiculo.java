@@ -1,18 +1,20 @@
 /**
-     * Realiza a devolução de um veículo e encerra a locação correspondente (RF06).
-*/
-    public Locacao devolverVeiculo(int idLocacao) {
-        for (Locacao locacao : locacoes) {
-            if (locacao.getId() == idLocacao) {
-                // Regra de negócio: impede reprocessar uma devolução já concluída
-                if (!locacao.isAtiva()) {
-                    throw new IllegalStateException("A locação #" + idLocacao + " já foi finalizada.");
-                }
-                
-                // Encerra a locação, salva a data atual e libera o veículo (disponivel = true)
-                locacao.finalizarLocacao();
-                return locacao;
+ * Realiza a devolução de um veículo e encerra a locação correspondente (RF06).
+ *
+ * @throws RegraNegocioException se a locação já foi finalizada ou se o ID não foi encontrado.
+ */
+//
+public Locacao devolverVeiculo(int idLocacao) throws RegraNegocioException {
+    for (Locacao locacao : locacoes) {
+        if (locacao.getId() == idLocacao) {
+            if (!locacao.isAtiva()) {
+                throw new RegraNegocioException("A locação #" + idLocacao + " já foi finalizada.");
             }
+
+            locacao.finalizarLocacao();
+            return locacao;
         }
-        throw new IllegalArgumentException("Locação não encontrada com o ID #" + idLocacao);
     }
+
+    throw new RegraNegocioException("Locação não encontrada com o ID #" + idLocacao);
+}
