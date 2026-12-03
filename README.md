@@ -48,8 +48,8 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 Atualizar o status somente após implementar e verificar cada requisito.
 
-- [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
-- [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
+- [x] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
+- [x] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
 - [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
 - [x] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
