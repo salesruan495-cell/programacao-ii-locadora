@@ -33,7 +33,7 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 | Sales Ruan | @salesruan495-cell | Modelo de veículos (Veiculo, Carro, Moto e Locavel), cálculo polimórfico (RF05) e cadastro de veículos (RF01) | [Interface Locavel; classe abstrata Veiculo (validação de placa, marca, modelo e diária, e controle de disponibilidade); Carro (diária × dias + R$ 40,00) e Moto (diária × dias, com 10% de desconto a partir de 7 dias), com cálculo polimórfico (RF05); RepositorioVeiculos com cadastro sem placa duplicada, busca por placa e listagem (RF01). Remoção de arquivos que impediam a compilação.] | [(https://github.com/salesruan495-cell/programacao-ii-locadora/commits/main/?author=salesruan495-cell)(https://github.com/salesruan495-cell/programacao-ii-locadora/pulls?q=is%3Apr+author%3Asalesruan495-cell)] |
 | Ana Luísa | @Luisa12-dev |[Cadastro de clientes (RF02) e consulta/listagem de veículos (RF03)] | [Classes `Cliente` e `RepositorioClientes`: cadastro com id automático, validação de nome e CPF (11 dígitos), recusa de CPF duplicado com `RegraNegocioException`, busca por CPF e por id e listagem. Ordem dos parâmetros do cadastro alinhada ao sistema (cpf, nome). Interface gráfica em Swing: janela principal, estilo e telas de clientes, veículos, locação e devolução. Testes manuais em `docs/CASOS_DE_TESTE.md`.] |[(https://github.com/salesruan495-cell/programacao-ii-locadora/commit/ae699b6) (https://github.com/salesruan495-cell/programacao-ii-locadora/commit/9848f83) ·(https://github.com/salesruan495-cell/programacao-ii-locadora/commit/ae699b6) (https://github.com/salesruan495-cell/programacao-ii-locadora/commit/65ea4be)  (https://github.com/salesruan495-cell/programacao-ii-locadora/pull/1) · (https://github.com/salesruan495-cell/programacao-ii-locadora/commit/9848f83) (https://github.com/salesruan495-cell/programacao-ii-locadora/commit/d9b7b48)] |  
 | Rafael Gueiros | @rafaelgueiros-ui | Classe Locacao, registro de locações (RF04) e devolução de veículos (RF06) | [Branch com a classe locação e as funcionalidades de regristro de locação e devolução de veículos](https://github.com/salesruan495-cell/programacao-ii-locadora/tree/locacao_devolucao) | [https://github.com/salesruan495-cell/programacao-ii-locadora/tree/locacao_devolucao] |
-| Enzo Rocha | @enzorochajmj | Exceções, validações, classe SistemaLocacao, consulta de locações (RF07) e testes dos casos de erro | [Implementação das classes SistemaLocacao, RegraNegocioException e ValidacoesLocacao, incluindo tratamento de exceções, validações das regras de negócio, consulta de locações (RF07) e testes dos casos de erro.] | [ ] |
+| Enzo Rocha | @enzorochajmj | Exceções, validações, classe SistemaLocacao, consulta de locações (RF07) e testes dos casos de erro | [Implementação das classes SistemaLocacao, RegraNegocioException e ValidacoesLocacao, incluindo tratamento de exceções, validações das regras de negócio, consulta de locações (RF07) e testes dos casos de erro.] | [ https://github.com/salesruan495-cell/programacao-ii-locadora/pull/5] |
 | Gabriel Santos | @gabrielsilvasantos-sketch | Menu do console (Main), documentação (README), diagrama de classes, exemplos de testes e acompanhamento da integração | [Menu do console (Main) com cadastro de carros, motos e clientes, consulta e listagem de veículos, registro de locação, devolução por ID da locação e listagem de locações, com tratamento de RegraNegocioException; documentação (README, MODELAGEM.md com diagrama e CASOS_DE_TESTE.md); testes dos casos de uso e de erro do sistema.] | [https://github.com/salesruan495-cell/programacao-ii-locadora/pull/3 (https://github.com/salesruan495-cell/programacao-iilocadora/blob/ea6ccb780a57cd7a47eeb61465031805df9281ab/docs/CASOS_DE_TESTE.md)(https://github.com/salesruan495-cell/programacao-ii locadora/blob/7a31a4b518b707b6a364e182ea97cc8fcd2d96d2/docs/MODELAGEM.md)( https://github.com/salesruan495-cell/programacao-ii-locadora/blob/0c0869e6bb11094c9d849111f247bc5e3fbfd554/README.md)] |
 
 > Ajuste a quantidade de linhas ao número real de integrantes. **Planejamento não equivale a comprovação de autoria.** A avaliação individual considerará as alterações efetivas e a capacidade de explicá-las. A distribuição acima é apenas ilustrativa; não há obrigação de manter essas atribuições.
@@ -50,26 +50,26 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 - [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
 - [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
-- [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
-- [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
-- [ ] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
-- [ ] **RF06** — Devolução e liberação do veículo.
-- [ ] **RF07** — Consulta de locações com valor e situação.
+- [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
+- [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
+- [x] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
+- [x] **RF06** — Devolução e liberação do veículo.
+- [x] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
 
-- [ ] Classes, objetos, métodos e construtores.
-- [ ] Encapsulamento, validação de estado e uso pertinente de `this`.
-- [ ] Herança entre tipos de veículos.
-- [ ] Classe abstrata e método abstrato.
-- [ ] Sobrescrita e polimorfismo em operação efetiva.
-- [ ] Interface Java declarada com `interface` e implementada com `implements`.
-- [ ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
+- [x] Classes, objetos, métodos e construtores.
+- [x] Encapsulamento, validação de estado e uso pertinente de `this`.
+- [x] Herança entre tipos de veículos.
+- [x] Classe abstrata e método abstrato.
+- [x] Sobrescrita e polimorfismo em operação efetiva.
+- [x] Interface Java declarada com `interface` e implementada com `implements`.
+- [x] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
 
 - [ ] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
-- [ ] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
+- [x] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
 
 **Observação:** a interface Java exigida no código é diferente da interface gráfica bônus. Os bônus são independentes e a nota total é limitada a 10,0.
 
@@ -77,12 +77,12 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 | Item | Escolha do grupo |
 |---|---|
-| Versão do JDK | [informar] |
-| IDE | [informar] |
-| Organização de pacotes | [informar] |
-| Biblioteca ou gerenciador de dependências (se houver) | [informar] |
-| Banco de dados (se houver) | [informar] |
-| Interface gráfica (se houver) | [informar] |
+| Versão do JDK | [JDK 17 ou superior (o código usa switch com ->, que exige Java 14+)] |
+| IDE | [Visual Studio Code com a extensão Extension Pack for Java] |
+| Organização de pacotes | [	Sem pacotes (pacote padrão). Todas as classes em src/] |
+| Biblioteca ou gerenciador de dependências (se houver) | [Nenhum. Apenas a biblioteca padrão do Java] |
+| Banco de dados (se houver) | [Não utilizado. Os dados ficam em memória] |
+| Interface gráfica (se houver) | [Java Swing (JanelaPrincipal e telas de clientes, veículos, locação e devolução), além do menu de console] |
 
 Estrutura proposta (pode ser adaptada):
 
@@ -102,18 +102,24 @@ Estrutura proposta (pode ser adaptada):
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** [versão do Java, dependências e eventuais configurações].
+**Pré-requisitos:** [JDK 17 ou superior instalado (java -version e javac -version devem funcionar no terminal). Não há dependências externas.].
 
-**Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
-**Passo 2:** [comando ou procedimento exato para executar].  
-**Passo 3:** [exemplo de uso com dados fictícios].
-
-> Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
+**Passo 1:** [javac -encoding UTF-8 -d out src/*.java].  
+**Passo 2:** [java -cp out Main].  
+**Passo 3:** [java -cp out JanelaPrincipal].
+**Passo 4:**[exemplo de uso]
+Opção 1 (cadastrar carro): placa ABC1D23, marca Fiat, modelo Uno, diária 100, portas 4.
+Opção 3 (cadastrar cliente): CPF 11111111111, nome Maria Silva.
+Opção 6 (registrar locação): CPF 11111111111, placa ABC1D23, 2 dias. O total esperado é R$ 240,00.
+Opção 7 (devolver veículo): informar o ID da locação mostrado na lista (por exemplo, 1).
+Opção 0 para sair..
 
 ## 8. Casos de teste e limitações
 
-Os cenários e resultados estão em [`docs/CASOS_DE_TESTE.md`](docs/CASOS_DE_TESTE.md).  
-**Limitações conhecidas:** [descrever ou indicar “nenhuma identificada após os testes realizados”].
+Os cenários e resultados estão em [docs/CASOS_DE_TESTE.md. O teste automatizado é executado com java -cp out TesteLocacao (classe TesteLocacao.java, em src/).  
+**Limitações conhecidas:** [Os dados ficam apenas em memória e se perdem ao fechar o programa (não há persistência).
+O CPF é validado quanto ao formato (11 dígitos numéricos) e à duplicidade, mas sem conferir os dígitos verificadores; a placa não tem verificação de formato.
+No menu de console, a devolução é feita pelo ID da locação, e não pela placa do veículo.].
 
 ## 9. Histórico de colaboração
 
