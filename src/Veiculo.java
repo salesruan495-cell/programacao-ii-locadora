@@ -46,6 +46,9 @@ public abstract class Veiculo implements Locavel {
         return modelo;
     }
 
+    @Override
+    public abstract double calcularValorLocacao(int dias) throws RegraNegocioException;
+
     public double getValorDiaria() {
         return valorDiaria;
     }
