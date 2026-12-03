@@ -13,7 +13,9 @@
 | Marco | Prazo | Entrega esperada |
 |---|---|---|
 | Divulgação do GitHub | **23/11/2026** | Repositório público, integrantes identificados, README inicial, estrutura e commit de desenvolvimento |
-| Entrega definitiva | **02/12/2026, até 23h59** | Código, documentação e tag `entrega-2026-12-02` |
+| Entrega definitiva | **02/12/2026, até 23h59** | Link do repositório: https://github.com/salesruan495-cell/programacao-ii-locadora
+Commit da entrega (hash): `178dbd2f170db7a434d602035f90ae91144f91e2`
+Tag da entrega: entrega-2026-12-02
 | Apresentação | **07/12/2026** | Demonstração, explicação técnica e arguição individual |
 
 **Link do repositório:** https://github.com/salesruan495-cell/programacao-ii-locadora                                                    
